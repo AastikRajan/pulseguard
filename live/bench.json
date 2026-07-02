@@ -1,0 +1,7 @@
+{
+  "target": "any critical deterioration in 5 min",
+  "auprc": 0.455,
+  "auroc": 0.85,
+  "sens_at_1fa_per_hr": 0.215,
+  "median_lead_min": 4.3
+}
