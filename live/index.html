@@ -53,6 +53,9 @@ body{font-family:var(--font);color:var(--ink);overflow:hidden;-webkit-font-smoot
 select,.btn{font-family:var(--font);color:var(--ink);font-size:12px;background:rgba(120,170,225,.07);
   border:1px solid var(--panel-edge);border-radius:11px;padding:8px 12px;cursor:pointer;transition:.18s;letter-spacing:.4px}
 select{min-width:250px;font-weight:600}
+/* style the native dropdown list so options aren't white-on-white until selected */
+select option,select optgroup{background:#0b1220;color:var(--ink);font-weight:600}
+select option:checked{background:#12324a;color:#fff}
 select:hover,.btn:hover{border-color:rgba(120,170,225,.4);background:rgba(120,170,225,.12)}
 .btn.play{min-width:46px;display:flex;align-items:center;justify-content:center;font-size:13px}
 .seg{display:flex;border:1px solid var(--panel-edge);border-radius:11px;overflow:hidden;background:rgba(120,170,225,.05)}
@@ -185,7 +188,7 @@ select:hover,.btn:hover{border-color:rgba(120,170,225,.4);background:rgba(120,17
     <div class="controls">
       <select id="caseSel" title="Select an operating room / case"></select>
       <button class="btn play" id="playBtn" title="Play / pause">❚❚</button>
-      <div class="seg" id="speedSeg"><button data-s="4" class="on">4×</button><button data-s="16">16×</button><button data-s="60">60×</button></div>
+      <div class="seg" id="speedSeg"><button data-s="4" class="on">4×</button><button data-s="8">8×</button><button data-s="16">16×</button><button data-s="60">60×</button></div>
     </div>
   </header>
 
