@@ -44,11 +44,12 @@
   td.res.warn{color:var(--warn)}
   .block{font-size:12.5px;margin:0 0 11px}
   .block b{color:var(--ink)}
+  a{color:inherit;text-decoration:none}
   .hl{color:var(--accentink);font-weight:700}
   .disc{margin-top:18px;padding-top:11px;border-top:1px solid var(--line);font-size:10px;color:var(--faint)}
   .disc b{color:var(--muted)}
   @media print{
-    body{background:#fff}
+    html,body{background:#fff}
     .sheet{box-shadow:none;margin:0;max-width:none;min-height:auto;padding:0}
   }
 </style>
@@ -64,42 +65,41 @@
     </div>
   </div>
 
-  <div class="by"><b>Aastik Rajan</b> · Johns Hopkins University · aastikc15@gmail.com · live demo + code: <b>aastikrajan.github.io/pulseguard</b></div>
+  <div class="by"><b>Aastik Rajan</b> · Johns Hopkins University · <a href="https://github.com/AastikRajan">github.com/AastikRajan</a> · live demo: <a href="https://aastikrajan.github.io/pulseguard/"><b>aastikrajan.github.io/pulseguard</b></a></div>
 
-  <p><span class="lead-label">What it is.</span> Software that reads the live vital signs during surgery
-  and warns about <b>4 minutes before</b> the patient gets into trouble — and says <i>which</i> problem
-  (out of 9) and <i>why</i>. A research prototype, not a medical device.</p>
+  <p><span class="lead-label">What it is.</span> A research prototype that reads a patient's vital signs
+  during surgery and warns, about <b>4 minutes ahead</b>, that the patient is likely to get worse. It watches
+  for nine problems, among them low oxygen, low blood pressure and a racing heart. Not a medical device.</p>
 
-  <p><span class="lead-label">Why it matters.</span> Today's monitors only alarm <i>after</i> a number
-  crosses a line, and they alarm so often that staff stop trusting them. The one product that predicts
-  ahead (Edwards HPI, in 10,000+ hospitals) predicts only <i>one</i> problem, needs an arterial line, and
-  after 8 years still has no trial proving it helps patients.</p>
+  <p><span class="lead-label">The trade-off.</span> At about one false alarm per hour, <b>67% of its alarms
+  are right</b> (alarms at random moments would be right 12% of the time), and it catches <b>only 12% of the
+  risky moments</b>.</p>
 
-  <h2>What I built — alone, on public data (VitalDB, 5,151 surgeries)</h2>
+  <h2>Results on public data (VitalDB, 5,151 surgeries; 1,030 set aside for testing)</h2>
   <table>
-    <tr><td class="what">Warn before any deterioration</td><td class="res">AUPRC 0.454 · AUROC 0.849 · ~4.3 min early</td></tr>
-    <tr><td class="what">Get the alarms right</td><td class="res">62–71% real · 12% for alarms at random</td></tr>
-    <tr><td class="what">Say <i>which</i> of 9 events is coming</td><td class="res">AUROC 0.74–0.96</td></tr>
-    <tr><td class="what">Work at another hospital, no retraining</td><td class="res">AUROC 0.78–0.80 (Seoul→UC-Irvine)</td></tr>
-    <tr><td class="what">Does low blood pressure <i>cause</i> kidney injury?</td><td class="res warn">mostly no · RR 1.77 → 1.07</td></tr>
+    <tr><td class="what">Rank risky moments above safe ones (0.5 is guessing)</td><td class="res">AUROC 0.849</td></tr>
+    <tr><td class="what">Precision over all settings (0.123 is guessing)</td><td class="res">AUPRC 0.454</td></tr>
+    <tr><td class="what">Warning time (it looks 5 minutes ahead)</td><td class="res">4.3 min median</td></tr>
+    <tr><td class="what">Score each of the nine problems separately</td><td class="res">AUROC 0.74–0.96</td></tr>
+    <tr><td class="what">Second hospital, no retraining (a smaller model, low oxygen only;<br>0.843 in the first hospital)</td><td class="res">AUROC 0.782</td></tr>
+    <tr><td class="what">Link between low blood pressure and kidney injury,<br>before and after statistical adjustment (observational)</td><td class="res warn">RR 1.77 → 1.07</td></tr>
   </table>
 
-  <p class="block"><span class="lead-label">What's different.</span> No existing system does all of this
-  together — many events, works across hospitals, honest cause analysis, and trustworthy alarms. And I
-  held it to a strict honesty bar: I locked the test set, threw out a model that was cheating, and reported
-  every failure — including that <span class="hl">hypotension is basically unpredictable</span> (shown 7
-  independent ways). The honesty is the point.</p>
+  <p class="block"><span class="lead-label">How it works.</span> Each 30-second window of the recording becomes
+  a set of features (level, trend, variability), and gradient-boosted trees score the risk for the next five
+  minutes. The test surgeries were set aside before the model was chosen. The second hospital is UC Irvine
+  (MOVER dataset).</p>
 
-  <p class="block"><span class="lead-label">One practical upshot.</span> The two signals that matter most
-  are <b>heart rate and SpO₂ (pulse-ox)</b> — both cheap. So a low-cost version (ECG + pulse-ox only) could
-  work where arterial lines aren't available.</p>
+  <p class="block"><span class="lead-label">Limits.</span> <span class="hl">Low blood pressure is the weak spot</span>:
+  the model finds few of these events early, and seven different approaches did not fix that. It has only been
+  tested on recorded surgeries.</p>
 
   <p class="block"><span class="lead-label">What I'm looking for.</span> Feedback, a research role, or a
-  collaborator to take the strongest result (works-across-hospitals + the honest benchmark) toward a paper
-  and outside validation.</p>
+  collaborator for outside validation and a paper.</p>
 
   <div class="disc"><b>Retrospective research prototype</b> — not a medical device, diagnosis, or treatment
-  recommendation. Full reproducible benchmark and code at the link above.</div>
+  recommendation. Demo and results: github.com/AastikRajan/pulseguard. The training code and patient data are
+  not there, so the scores cannot be reproduced from that repository alone.</div>
 
 </div>
 </body>
