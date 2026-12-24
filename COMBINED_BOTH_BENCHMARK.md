@@ -4,7 +4,7 @@
 **Run:** full VitalDB (all 5,170 cases) + all MOVER/UC-Irvine SIS.
 
 ## Question
-Aastik's request: train one model on **both** hospitals (VitalDB + MOVER/UC-Irvine) and benchmark it.
+Does one model trained on **both** hospitals (VitalDB + MOVER/UC-Irvine) hold up on both?
 
 ## Scope (honest)
 The only task both datasets share is **hypoxemia (SpO₂<90 onset within 5 min), HR+SpO₂ only, 1-minute

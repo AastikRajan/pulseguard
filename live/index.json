@@ -2,15 +2,15 @@
   "cases": [
     {
       "file": "case_4636.json",
-      "label": "\u2605 Case 4636 (held-out) \u2014 tachycardia \u00b7 ~15 min early warning"
+      "label": "\u2605 Case 4636 (recorded) \u2014 tachycardia \u00b7 ~15 min early warning"
     },
     {
       "file": "case_4645.json",
-      "label": "Case 4645 (held-out) \u2014 tachycardia \u00b7 ~16 min early warning"
+      "label": "Case 4645 (recorded) \u2014 tachycardia \u00b7 ~16 min early warning"
     },
     {
       "file": "case_1698.json",
-      "label": "Case 1698 (held-out) \u2014 multi-event \u00b7 ~14 min early warning"
+      "label": "Case 1698 (recorded) \u2014 multi-event \u00b7 ~14 min early warning"
     }
   ],
   "source": "Scored by connecting to the api.vitaldb.net FHIR live simulator, then packaged for static hosting.",

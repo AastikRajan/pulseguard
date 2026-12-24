@@ -1,42 +1,48 @@
-# PulseGuard — early warning for the operating room
+# PulseGuard
 
-### ▶ Live demo: **https://aastikrajan.github.io/pulseguard/**
+PulseGuard is a research prototype that reads a patient's vital signs during surgery and warns, about 4 minutes ahead, that the patient is likely to get worse.
 
-Software that reads the live vital signs during surgery and warns about **4 minutes before** the patient
-gets into trouble — and says *which* problem (out of 9) and *why*. A research prototype, **not** a medical device.
+**[Open the live demo](https://aastikrajan.github.io/pulseguard/)** (runs in the browser, nothing to install)
 
-Built solo by **Aastik Rajan** (Johns Hopkins University · aastikc15@gmail.com) on public data
-(VitalDB, 5,151 surgeries), held to a strict honesty bar.
+![The demo: the risk curve (orange) rises and the alarm (green line) comes before the patient's oxygen drops (red line)](docs/demo.png)
 
-## Results (honest, on a locked held-out test set)
+One recorded case. Its alarm came 8 minutes before the event, earlier than the median of 4.3 minutes.
 
-| What it does | Result |
-|---|---|
-| Warn before any deterioration | **AUPRC 0.454 / AUROC 0.849**, ~4.3 min early |
-| Get the alarms right | **62–71% of alarms are real** (vs ~12% in deployed systems) |
-| Say *which* of 9 events is coming | per-event **AUROC 0.74–0.96** |
-| Work at another hospital, no retraining | **AUROC 0.78–0.80** (Seoul → UC-Irvine) |
-| Does low blood pressure *cause* kidney injury? | mostly no — confounding (**RR 1.77 → 1.07**) |
+## Main result
 
-## What's different
-No existing system does all of this together — many events, cross-hospital transfer, honest cause analysis,
-and trustworthy alarms. Held to a strict honesty bar: locked test split, a leaky model quarantined, every
-failure reported — including that **hypotension is basically unpredictable** (shown 7 independent ways).
-The honesty is the point.
+Tested on 1,030 surgeries the model never saw in training:
 
-**One practical upshot:** the two signals that matter most are **heart rate and SpO₂ (pulse-ox)** — both
-cheap — so a low-cost version (ECG + pulse-ox only) could work where arterial lines aren't available.
+- **67% of its alarms are right.** Alarms at random moments would be right 12% of the time.
+- **The cost: it catches only 12% of the risky moments** at that setting (about one false alarm per hour).
 
-## In this repo
-- **`index.html`** — the live demo (the Pages site above). Replays real held-out cases; toggle **AI** to see the lead-time reveal.
-- **`one-pager.html`** — one-page summary (open in a browser, then **Print → Save as PDF**).
-- **`BENCHMARK_FINAL.md`** / **`benchmark_final.json`** — the full reproducible scoreboard.
+| Question | Result | Compared with |
+|---|---|---|
+| Can it rank risky moments above safe ones? | AUROC 0.849 | 0.5 is guessing |
+| How precise is it over all settings? | AUPRC 0.454 | 0.123 is guessing |
+| How early is the warning? | 4.3 minutes (median) | it looks 5 minutes ahead |
+| Does it work in a second hospital without retraining? (a smaller model, low oxygen only) | AUROC 0.782 | 0.843 in the first hospital |
 
-## Honesty & data
-Research prototype — not a medical device, diagnosis, or treatment recommendation. Trained and evaluated on
-public **VitalDB**; external validation used UC-Irvine / MOVER under a data-use agreement (**that data is not
-included here**). **No patient data is in this repository.**
+It watches for nine problems, among them low oxygen, low blood pressure and a racing heart. Scores for each are in [BENCHMARK_FINAL.md](BENCHMARK_FINAL.md).
 
----
-*What I'm looking for: feedback, a research role, or a collaborator to take the strongest result
-(cross-hospital transfer + the honest benchmark) toward a paper and outside validation. — Aastik Rajan, aastikc15@gmail.com*
+## Run the demo locally
+
+```bash
+git clone https://github.com/AastikRajan/pulseguard.git
+cd pulseguard
+python -m http.server 8000   # then open http://localhost:8000
+```
+
+## Limits
+
+- This is a research prototype, not a medical device. It has only been tested on recorded surgeries.
+- Low blood pressure is the weak spot. The model finds few of these events early, and seven different approaches did not fix that.
+- The demo replays recorded cases. The ECG and pulse waveforms are drawn for display; the numbers come from the recordings.
+- The demo header shows a sensitivity of 0.21 at one false alarm per hour, from a second results file (`live/bench.json`). This page uses the lower figure, 0.12, from the evaluation on all 1,030 test surgeries (`benchmark_final.json`).
+- The cases under [/live/](https://aastikrajan.github.io/pulseguard/live/) were scored with a model trained on all surgeries, so that page shows the software running and is not a test of accuracy.
+- This repository holds the demo and the results. The training code and the patient data are not here, so the scores cannot be reproduced from it alone.
+
+## How it was built
+
+The data is [VitalDB](https://vitaldb.net), a public set of recordings from Seoul National University Hospital: 5,151 surgeries, 35 signals, one reading per second. Each 30-second window becomes a set of features (level, trend, variability), and gradient-boosted trees score the risk for the next five minutes. One fifth of the surgeries was set aside for testing before the model was chosen. The second hospital is UC Irvine, from the MOVER dataset.
+
+Built by [Aastik Rajan](https://github.com/AastikRajan).

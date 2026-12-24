@@ -290,9 +290,9 @@ async function init(){
     let idx={cases:[]}; try{idx=await fetchJSON('./index.json');}catch(e){toast('index.json not found');}
     (idx.cases||[]).forEach(c=>{const o=document.createElement('option');o.value='file:'+c.file;o.textContent=c.label;sel.appendChild(o);});
   } else {
-    const demos=[['case:4636:2900','★ Case 4636 (held-out) — tachycardia, ~15 min lead'],
-                 ['case:4645:3500','Case 4645 (held-out) — tachycardia, ~16 min lead'],
-                 ['case:1698:3500','Case 1698 (held-out) — multi-event, ~14 min lead']];
+    const demos=[['case:4636:2900','★ Case 4636 (recorded) — tachycardia, ~15 min lead'],
+                 ['case:4645:3500','Case 4645 (recorded) — tachycardia, ~16 min lead'],
+                 ['case:1698:3500','Case 1698 (recorded) — multi-event, ~14 min lead']];
     demos.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;sel.appendChild(o);});
     let ors=[]; try{ors=await fetchJSON('/api/ors');}catch(e){}
     ors.filter(o=>o.caseid).forEach(o=>{

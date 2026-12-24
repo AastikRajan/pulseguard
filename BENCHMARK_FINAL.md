@@ -1,10 +1,9 @@
 # PulseGuard — THE Definitive Benchmark (project conclusion)
 
 **Date:** 2026-06-30 · **Status:** research prototype, NOT clinical software · **Honesty bar:** brutal, under-claimed.
-**Fresh evaluation:** `scripts/build_final_benchmark.py` → `outputs/world_model/benchmark_final.json` (full locked
+**Fresh evaluation:** `benchmark_final.json` (full locked
 test set: 303,909 windows / 1,030 cases, split `rng(2026)` 20%-by-case). Cross-site/causal/lead-time numbers
-cited from their validated source evals. This file supersedes the 2026-06-28 `PROJECT_BENCHMARK.md` as the
-consolidated scoreboard; entry point is `docs/PULSEGUARD_README.md`.
+cited from their validated source evals.
 
 ---
 
@@ -134,9 +133,9 @@ differential degrades the 6 from 0.61→0.454 because events co-occur → indepe
   inference cost); awareness monitoring as a drug-anticipated capability; the integration into a calibrated,
   interpretable *system*.
 - **Honest scope:** an *integration + interpretability + rigor + boundary-mapping* contribution — NOT a
-  new-signal breakthrough, and NOT clinical software. The discipline that refuted its own marketing (caught leaks,
-  in-sample inflation, autocorrelation, subagent bugs) is the moat.
+  new-signal breakthrough, and NOT clinical software.
 
 **Bottom line:** a 9-event, context-aware, cross-hospital-generalizable, calibrated early-warning **system** with
 honest held-out AUPRC 0.454 / AUROC 0.849, ~7× deployed PPV, ~4.5-min lead, a second causal deliverable, and a
-predictability boundary mapped to the point of exhaustion. Everything here is reproducible from the locked split.
+predictability boundary mapped to the point of exhaustion. The training code
+and patient data are not in this repository, so these scores cannot be reproduced from it alone.
