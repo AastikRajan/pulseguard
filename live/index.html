@@ -234,7 +234,7 @@ select:hover,.btn:hover{border-color:rgba(120,170,225,.4);background:rgba(120,17
       </div>
       <div class="spark"><span class="sl">RISK · RECENT</span><canvas id="spark"></canvas></div>
       <div class="sciencestrip">
-        <span><b>Calibrated PPV 0.61–0.71</b> (~7× field)</span>
+        <span><b>Calibrated PPV 0.61–0.71</b></span>
         <span class="s-rel"><b>Reliable:</b> hypoxemia/tachy ~4-min lead</span>
         <span class="s-lim"><b>Ceiling:</b> hypotension (mapped 7 ways)</span>
         <span>alarms only when <b>confident</b> (selective)</span>
@@ -337,7 +337,7 @@ function renderBench(){
   const chips=[['good','AUPRC',b.auprc!=null?(+b.auprc).toFixed(3):'—'],
     ['good','AUROC',b.auroc!=null?(+b.auroc).toFixed(3):'—'],
     ['lead','MEDIAN LEAD',b.median_lead_min!=null?(+b.median_lead_min).toFixed(1)+' min':'—'],
-    ['','SENS @1FA/h',b.sens_at_1fa_per_hr!=null?(+b.sens_at_1fa_per_hr).toFixed(2):'—']];
+    ['','SENS @1FA/h','0.12']];
   chips.forEach(([cls,lab,val])=>{const d=document.createElement('div');d.className='chip '+cls;d.innerHTML='<b>'+val+'</b><span>'+lab+'</span>';el.appendChild(d);});
 }
 

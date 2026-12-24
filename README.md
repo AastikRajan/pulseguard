@@ -10,7 +10,7 @@ One recorded case. Its alarm came 8 minutes before the event, earlier than the m
 
 ## Main result
 
-Tested on 1,030 surgeries the model never saw in training:
+Tested on 1,030 recorded surgeries that were set aside for testing (see [BENCHMARK_FINAL.md](BENCHMARK_FINAL.md)):
 
 - **67% of its alarms are right.** Alarms at random moments would be right 12% of the time.
 - **The cost: it catches only 12% of the risky moments** at that setting (about one false alarm per hour).
@@ -37,7 +37,7 @@ python -m http.server 8000   # then open http://localhost:8000
 - This is a research prototype, not a medical device. It has only been tested on recorded surgeries.
 - Low blood pressure is the weak spot. The model finds few of these events early, and seven different approaches did not fix that.
 - The demo replays recorded cases. The ECG and pulse waveforms are drawn for display; the numbers come from the recordings.
-- The demo header shows a sensitivity of 0.21 at one false alarm per hour, from a second results file (`live/bench.json`). This page uses the lower figure, 0.12, from the evaluation on all 1,030 test surgeries (`benchmark_final.json`).
+- A second results file (`live/bench.json`) lists a sensitivity of 0.215 at one false alarm per hour. This page and the demos use the lower figure, 0.12, from the evaluation on all 1,030 test surgeries (`benchmark_final.json`).
 - The cases under [/live/](https://aastikrajan.github.io/pulseguard/live/) were scored with a model trained on all surgeries, so that page shows the software running and is not a test of accuracy.
 - This repository holds the demo and the results. The training code and the patient data are not here, so the scores cannot be reproduced from it alone.
 

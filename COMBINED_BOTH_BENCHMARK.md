@@ -17,9 +17,9 @@ co-trained because MOVER doesn't have the data. Different tasks; do not compare 
 - Train windows: VitalDB 703,026 · MOVER 2,682,181. Test: VitalDB 176,850 (base 2.13%) · MOVER 665,827 (base 0.35%).
 - Model: XGBoost (400 trees, depth 5), class-weighted; 12 features (6 trailing-window stats × HR, SpO₂).
 
-## Results — AUROC / AUPRC on held-out patients
+## Results — AUROC / AUPRC on test patients
 
-| Model trained on | VitalDB held-out | UC-Irvine held-out | Both pooled |
+| Model trained on | VitalDB test | UC-Irvine test | Both pooled |
 |---|---|---|---|
 | VitalDB only | 0.864 / 0.272 | 0.834 / 0.034 *(zero-shot)* | 0.854 / 0.108 |
 | UC-Irvine only | 0.793 / 0.132 *(zero-shot)* | 0.894 / 0.140 | 0.818 / 0.093 |
@@ -51,7 +51,7 @@ point:** the channels that *hurt* zero-shot transfer *help* once you co-train �
 multi-site training over train-here-deploy-there.
 
 ## Leakage / sanity verification (`scripts/mover/verify_rich_leakage.py`)
-- **Permutation test:** shuffling the training labels collapses the FULL model to AUROC 0.305 / AUPRC 0.014 (= base rate) on the real held-out set → the features do **not** encode the label; **no leakage**.
+- **Permutation test:** shuffling the training labels collapses the FULL model to AUROC 0.305 / AUPRC 0.014 (= base rate) on the real test set → the features do **not** encode the label; **no leakage**.
 - **Ceiling check:** the 1-min FULL model (0.939) sits **below** the full 1-Hz VitalDB hypoxemia per-event model (0.957) — a bug/leak would push it *above* the known ceiling; it doesn't.
 - Features are trailing-window only (t−9…t); labels are future (t+1…t+5); split is strictly by patient. Verdict: **CLEAN**.
 

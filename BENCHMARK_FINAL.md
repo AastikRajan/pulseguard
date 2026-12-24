@@ -26,16 +26,16 @@ intraoperative-hypotension→AKI association is ~90% confounding by indication, 
 - **Leakage quarantine:** the pre-2026-06-27 `run_asym_strict_v4_event_rescue.py` lineage is banned (label leak).
 - **No gray-zone exclusion** (the dominant source of published AUROC inflation; Enevoldsen & Vistisen 2022).
 - **In-sample honesty:** the *deployed* `production_ews_v2` (trained on all cases) scores AUPRC 0.48 on the test
-  20% = **in-sample inflated**. The **honest held-out number (clean dev-only train) is 0.454** — reported below.
+  20% = **in-sample inflated**. The **test-set number (trained without the test cases) is 0.454** — reported below.
 
 ---
 
 ## 2. Early-Warning System — the deployable core
 
-### 2a. Unified "any critical deterioration in 5 min" (honest held-out, fresh)
+### 2a. Unified "any critical deterioration in 5 min" (test set)
 | Metric | Value |
 |---|---|
-| AUPRC (honest held-out) | **0.454** (validated stack: 0.452 multi · 0.455 event-history · 0.466 SSL) |
+| AUPRC (test set) | **0.454** (validated stack: 0.452 multi · 0.455 event-history · 0.466 SSL) |
 | AUROC | **0.849** |
 | base rate | 0.123 |
 | @0.5 FA/hr | sens 0.072 · **PPV 0.71** |
@@ -43,7 +43,7 @@ intraoperative-hypotension→AKI association is ~90% confounding by indication, 
 | @2.0 FA/hr | sens 0.19 · **PPV 0.62** |
 | Lead time @1 FA/hr | ~4.5 min |
 
-### 2b. Per-event EWS (all 9 events, clean dev-only, full test)
+### 2b. Per-event EWS (all 9 events, trained without the test cases, full test)
 | Event | base | AUPRC | AUROC | lift | note |
 |---|---|---|---|---|---|
 | hypoxemia | 0.031 | 0.416 | **0.957** | 13.3× | rich precursors (vent-mechanics lead) |
@@ -61,8 +61,8 @@ for hypotension (no usable precursor — §7).
 
 ### 2c. Alarm quality (the field's #1 problem = alarm fatigue)
 - **Conformal tiered alarms** — calibrated false-alarm control (target 0.5/1.0/2.0 → achieved 0.54/1.10/2.12 per
-  case-hour). **PPV 0.61–0.71** at deployable operating points vs ~0.26 naive threshold = **~7× the field's
-  deployed PPV (~0.12)**.
+  case-hour). **PPV 0.61–0.71** at deployable operating points vs ~0.26 naive threshold
+  and 0.12 for alarms at random (the base rate).
 - **Episode-grouping** (hysteresis + merge): **0.85 episode-precision** (HIGH-tier 0.89), **308× alarm reduction**.
 - **Circuit-integrity / apnea L0 rule** (ETCO₂-flatline + no-TV): **3.2-min lead before SpO₂ falls, 0.89% FA** —
   a deterministic Tier-1 "check circuit/airway" alert distinct from desaturation.
@@ -125,8 +125,7 @@ differential degrades the 6 from 0.61→0.454 because events co-occur → indepe
 ---
 
 ## 8. SOTA positioning & the honest contribution
-- **vs deployed monitors:** ~7× the PPV at deployable false-alarm rates; 308× alarm reduction; multi-signal
-  precursor lead vs single-threshold reaction.
+- **Alarms:** 308× alarm reduction by episode-grouping; multi-signal precursor lead vs single-threshold reaction.
 - **vs published IOH models:** comparable-or-better *without* the gray-zone exclusion that inflates them.
 - **What's genuinely novel:** the cross-continental transportability *science* (what transports & why); the
   exhaustively-mapped hypotension ceiling (a rigorous negative); the leak-free event-history features (+0.011, zero
@@ -136,6 +135,6 @@ differential degrades the 6 from 0.61→0.454 because events co-occur → indepe
   new-signal breakthrough, and NOT clinical software.
 
 **Bottom line:** a 9-event, context-aware, cross-hospital-generalizable, calibrated early-warning **system** with
-honest held-out AUPRC 0.454 / AUROC 0.849, ~7× deployed PPV, ~4.5-min lead, a second causal deliverable, and a
+test-set AUPRC 0.454 / AUROC 0.849, ~4.5-min lead, a second causal deliverable, and a
 predictability boundary mapped to the point of exhaustion. The training code
 and patient data are not in this repository, so these scores cannot be reproduced from it alone.
